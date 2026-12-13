@@ -1,206 +1,160 @@
 <template>
-  <section id="stack" class="tech-stack section-padding">
+  <section id="stack" class="tech-stack section-padding section-divider">
     <div class="container">
-      <SectionHeader number="04" title="Tech Stack" />
+      <SectionHeader
+        :eyebrow="ui.sections.stackEyebrow"
+        :title="ui.sections.stackTitle"
+        :subtitle="ui.sections.stackSubtitle"
+      />
 
-      <div class="tech-stack__intro reveal reveal--up">
-        <p>
-          Tools are the means, not the end. My expertise focuses on clean architectures
-          and scalable patterns, allowing me to quickly adapt the stack to
-          the needs of the business.
-        </p>
-      </div>
+      <div class="stack-rows">
+        <div
+          v-for="(group, index) in skills"
+          :key="group.id"
+          class="stack-row reveal"
+          :class="`reveal--delay-${Math.min(index + 1, 3)}`"
+        >
+          <div class="stack-row__head">
+            <h3 class="stack-row__title">{{ group.label }}</h3>
+          </div>
 
-      <div class="tech-stack__grid">
+          <div class="stack-row__tiers">
+            <div class="stack-tier">
+              <span class="stack-tier__label">{{ ui.sections.stackPrimary }}</span>
+              <ul class="stack-pills">
+                <li
+                  v-for="item in group.primary"
+                  :key="item"
+                  class="stack-pill stack-pill--primary"
+                >
+                  {{ item }}
+                </li>
+              </ul>
+            </div>
 
-        <!-- Frontend -->
-        <div class="stack-col reveal reveal--up reveal--delay-1">
-          <h3 class="stack-col__title">FRONTEND</h3>
-          <ul class="stack-list">
-            <li
-              v-for="(skill, index) in skills.frontend"
-              :key="index"
-              class="stack-list__item"
-            >
-              <span class="stack-list__name">{{ skill.name.toUpperCase() }}</span>
-              <span
-                class="stack-badge"
-                :class="{ 'stack-badge--core': skill.level === 'CORE' }"
-              >
-                {{ skill.level }}
+            <div class="stack-tier">
+              <span class="stack-tier__label stack-tier__label--muted">
+                {{ ui.sections.stackSecondary }}
               </span>
-            </li>
-          </ul>
+              <ul class="stack-pills">
+                <li
+                  v-for="item in group.secondary"
+                  :key="item"
+                  class="stack-pill"
+                >
+                  {{ item }}
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-
-        <!-- Backend -->
-        <div class="stack-col reveal reveal--up reveal--delay-2">
-          <h3 class="stack-col__title">BACKEND &amp; DATA</h3>
-          <ul class="stack-list">
-            <li
-              v-for="(skill, index) in skills.backend"
-              :key="index"
-              class="stack-list__item"
-            >
-              <span class="stack-list__name">{{ skill.name.toUpperCase() }}</span>
-              <span
-                class="stack-badge"
-                :class="{ 'stack-badge--core': skill.level === 'CORE' }"
-              >
-                {{ skill.level }}
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- DevOps -->
-        <div class="stack-col reveal reveal--up reveal--delay-3">
-          <h3 class="stack-col__title">DEVOPS &amp; CLOUD</h3>
-          <ul class="stack-list">
-            <li
-              v-for="(skill, index) in skills.devops"
-              :key="index"
-              class="stack-list__item"
-            >
-              <span class="stack-list__name">{{ skill.name.toUpperCase() }}</span>
-              <span
-                class="stack-badge"
-                :class="{ 'stack-badge--core': skill.level === 'CORE' }"
-              >
-                {{ skill.level }}
-              </span>
-            </li>
-          </ul>
-        </div>
-
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import SectionHeader from '~/components/ui/SectionHeader.vue';
-import { usePortfolioData } from '~/composables/usePortfolioData';
-import { useScrollReveal } from '~/composables/useScrollReveal';
+import SectionHeader from '~/components/ui/SectionHeader.vue'
+import { usePortfolioData } from '~/composables/usePortfolioData'
 
-const { getSkills } = usePortfolioData();
-const skills = getSkills();
-
-useScrollReveal();
+const { skills, ui } = usePortfolioData()
 </script>
 
 <style scoped>
-/* ── INTRO ── */
-.tech-stack__intro {
-  margin-bottom: var(--section-intro-mb);
-  max-width: 760px;
+.stack-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
-.tech-stack__intro p {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-lg);
-  line-height: 1.7;
-  color: var(--color-text-secondary);
-}
-
-/* ── GRID DE COLUMNAS ── */
-.tech-stack__grid {
+.stack-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-12);
+  gap: var(--space-5);
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .tech-stack__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-8);
-  }
-  .tech-stack__grid > :last-child {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 1024px) {
-  .tech-stack__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-8);
+@media (min-width: 840px) {
+  .stack-row {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: var(--space-12);
+    align-items: start;
   }
 }
 
-/* ── COLUMNA ── */
-.stack-col__title {
-  font-family: var(--font-family-mono);
+.stack-row__title {
+  font-family: var(--font-family-display);
   font-size: var(--text-lg);
-  color: var(--color-accent-blue);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: var(--space-4);
-  margin-bottom: 0;
-}
-
-/* ── LISTA ── */
-.stack-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.stack-list__item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-family-mono);
-  font-size: var(--text-md);
-  color: var(--color-text-secondary);
-  padding: var(--space-4) var(--space-3);
-  border-bottom: 1px solid var(--color-border);
-  border-left: 2px solid transparent;
-  transition: var(--transition-fast);
-  cursor: default;
-  gap: var(--space-3);
-}
-
-.stack-list__item:hover {
-  background-color: var(--color-surface-level2);
-  border-left-color: var(--color-accent-blue);
+  font-weight: 700;
   color: var(--color-text-primary);
 }
 
-.stack-list__name {
-  flex: 1;
-  min-width: 0;
+.stack-row__tiers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 
-/* ── BADGE DE NIVEL ── */
-.stack-badge {
+@media (min-width: 640px) {
+  .stack-row__tiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+}
+
+.stack-tier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.stack-tier__label {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-accent-amber-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stack-tier__label--muted {
+  color: var(--color-text-muted);
+}
+
+.stack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-pill {
   font-family: var(--font-family-mono);
   font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  padding: 3px var(--space-2);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-base);
+  color: var(--color-text-secondary);
+  background-color: transparent;
   border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  white-space: nowrap;
-  flex-shrink: 0;
+  border-radius: var(--radius-xs);
+  padding: 6px 11px;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
-.stack-badge--core {
-  color: var(--color-accent-blue);
-  border-color: var(--color-accent-blue-30);
-  background-color: var(--color-accent-blue-05);
+.stack-pill:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
 }
 
-/* ── MOBILE ── */
-@media (max-width: 480px) {
-  .tech-stack__intro p {
-    font-size: var(--text-md);
-  }
-  .stack-list__item {
-    font-size: var(--text-base);
-    padding: var(--space-3) var(--space-2);
-  }
+.stack-pill--primary {
+  background-color: var(--color-surface-level1);
+  border-color: var(--color-accent-blue-20);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.stack-pill--primary:hover {
+  background-color: var(--color-accent-blue-08);
+  border-color: var(--color-accent-amber-40);
 }
 </style>

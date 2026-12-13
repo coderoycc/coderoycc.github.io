@@ -2,210 +2,512 @@
   "profile": {
     "name": "Roberto Carlos",
     "lastName": "Chambi Calizaya",
-    "title": "Full Stack Developer & DevOps Engineer",
+    "shortName": "Roberto Chambi",
     "location": "La Paz, Bolivia",
+    "timezone": "UTC-4",
+    "timezoneIana": "America/La_Paz",
     "email": "rcchambi4@gmail.com",
     "phone": "+591 79656767",
     "github": "https://github.com/coderoycc",
     "linkedin": "https://www.linkedin.com/in/rcchambi4",
     "website": "https://coderoycc.github.io",
-    "summary": "Full Stack Developer con +3 años de experiencia diseñando y desarrollando aplicaciones web end-to-end escalables. Especializado en Vue.js y TypeScript, con dominio del ecosistema JavaScript completo (Vue 3, NuxtJS, Angular, React) tanto en frontend como backend con Node.js, ExpressJS y NestJS. Amplia experiencia trabajando bajo metodología Agile, entregando soluciones iterativas en equipos multidisciplinarios. Sólida base en arquitecturas modernas (Microservicios, REST APIs), optimización de bases de datos relacionales y despliegue automatizado (Docker, CI/CD). Trayectoria comprobada mejorando la eficiencia operativa, reduciendo costos y optimizando la experiencia del usuario final.",
-    "availability": "Full-Time / Remoto",
-    "languages": "Español (Nativo) · Inglés (B1/B2 - Lectura Técnica)",
-    "timezone": "BOT (UTC-4)"
+    "npm": "https://www.npmjs.com/package/@coderoycc/bottom-sheet-wrappers/v/2.0.0",
+    "currentCompany": "Hansa Ltda.",
+    "i18n": {
+      "es": {
+        "title": "Desarrollador Full Stack & DevOps",
+        "eyebrow": "Full Stack Developer · +3 años en producción",
+        "headline": "Desarrollo aplicaciones web end-to-end con Vue 3, TypeScript y Node.js.",
+        "lead": "Desarrollo aplicaciones web end-to-end con Vue 3, TypeScript y Node.js. Experiencia real en módulos GIS con OpenLayers, micro-frontends (Module Federation), modernización de sistemas bancarios y despliegues automatizados con Docker y AWS.",
+        "leadSegments": [
+          { "text": "Desarrollo aplicaciones web end-to-end con " },
+          { "text": "Vue 3, TypeScript y Node.js", "accent": "blue" },
+          { "text": ". Experiencia real en " },
+          { "text": "módulos GIS con OpenLayers", "accent": "amber" },
+          { "text": ", micro-frontends (Module Federation), modernización de sistemas bancarios y despliegues con " },
+          { "text": "Docker y AWS", "accent": "strong" },
+          { "text": "." }
+        ],
+        "availability": "Remoto Full-Time · La Paz, Bolivia (UTC-4)",
+        "availabilityShort": "Remoto Full-Time · UTC-4",
+        "languages": "Español (Nativo) · Inglés (B1/B2 técnico)",
+        "experienceBrief": "3+ años · Actual: Hansa Ltda.",
+        "previousCompany": "Antes: STIS & Bloomcker (2023–2024)",
+        "coreStackBrief": "Vue 3, Nuxt, TypeScript, Node.js, NestJS, PostgreSQL, Docker, AWS",
+        "degreeBrief": "Lic. en Informática (UMSA)",
+        "heroProofs": [
+          {
+            "meta": "Producción · Hansa Ltda.",
+            "title": "Módulo GIS y geocercas en CRM",
+            "detail": "Vue 3, OpenLayers, Module Federation y servicios con colas.",
+            "href": "#projects"
+          },
+          {
+            "meta": "Open Source · NPM v2.0.0",
+            "title": "@coderoycc/bottom-sheet-wrappers",
+            "detail": "Librería de componentes para Vue 3 publicada en NPM con demo.",
+            "href": "https://www.npmjs.com/package/@coderoycc/bottom-sheet-wrappers/v/2.0.0",
+            "external": true,
+            "accent": "amber"
+          },
+          {
+            "meta": "Modernización · Banca",
+            "title": "Avalúos bancarios y migración SQL",
+            "detail": "Refactorización de stored procedures a ExpressJS, React y CI/CD.",
+            "href": "#experience"
+          }
+        ],
+        "currentFocus": "Módulo GIS con OpenLayers, micro-componentes en Vue 3 (Module Federation) y servicios backend con colas.",
+        "aboutTitle": "Trabajo entre el detalle del frontend y la estabilidad del servidor.",
+        "aboutParagraphs": [
+          "Empecé manteniendo sistemas empresariales y migrando lógica legacy en SQL Server hacia arquitecturas más limpias. Ese recorrido me enseñó a priorizar código que otro desarrollador pueda depurar seis meses después sin adivinar qué hace.",
+          "Hoy en Hansa Ltda. desarrollo módulos complejos de CRM y cartografía web con Vue 3, OpenLayers y microservicios en Node.js. Fuera del trabajo diario, mantengo librerías open source en NPM y he dictado cursos de desarrollo web moderno con frameworks JavaScript."
+        ],
+        "teachingHighlight": {
+          "label": "Docencia",
+          "title": "Desarrollo Web Moderno con Frameworks JavaScript",
+          "detail": "Instructor en JCI Líderes Gold Master (2024). Enfoque práctico en arquitectura de componentes, manejo de estado y buenas prácticas."
+        }
+      },
+      "en": {
+        "title": "Full Stack Developer & DevOps",
+        "eyebrow": "Full Stack Developer · 3+ years in production",
+        "headline": "I build end-to-end web applications with Vue 3, TypeScript, and Node.js.",
+        "lead": "I build end-to-end web applications with Vue 3, TypeScript, and Node.js. Hands-on experience with OpenLayers GIS modules, micro-frontends (Module Federation), banking system modernization, and automated Docker/AWS deployments.",
+        "leadSegments": [
+          { "text": "I build end-to-end web applications with " },
+          { "text": "Vue 3, TypeScript, and Node.js", "accent": "blue" },
+          { "text": ". Hands-on experience with " },
+          { "text": "OpenLayers GIS modules", "accent": "amber" },
+          { "text": ", micro-frontends (Module Federation), banking system modernization, and deployments on " },
+          { "text": "Docker and AWS", "accent": "strong" },
+          { "text": "." }
+        ],
+        "availability": "Remote Full-Time · La Paz, Bolivia (UTC-4)",
+        "availabilityShort": "Remote Full-Time · UTC-4",
+        "languages": "Spanish (Native) · English (B1/B2 technical)",
+        "experienceBrief": "3+ years · Currently at Hansa Ltda.",
+        "previousCompany": "Previously: STIS & Bloomcker (2023–2024)",
+        "coreStackBrief": "Vue 3, Nuxt, TypeScript, Node.js, NestJS, PostgreSQL, Docker, AWS",
+        "degreeBrief": "B.S. in Computer Science (UMSA)",
+        "heroProofs": [
+          {
+            "meta": "Production · Hansa Ltda.",
+            "title": "CRM GIS & geofencing module",
+            "detail": "Vue 3, OpenLayers, Module Federation, and queue-backed APIs.",
+            "href": "#projects"
+          },
+          {
+            "meta": "Open Source · NPM v2.0.0",
+            "title": "@coderoycc/bottom-sheet-wrappers",
+            "detail": "Vue 3 component library published on NPM with live demo.",
+            "href": "https://www.npmjs.com/package/@coderoycc/bottom-sheet-wrappers/v/2.0.0",
+            "external": true,
+            "accent": "amber"
+          },
+          {
+            "meta": "Modernization · Banking",
+            "title": "Bank appraisals & SQL migration",
+            "detail": "Refactored legacy stored procedures into ExpressJS, React & CI/CD.",
+            "href": "#experience"
+          }
+        ],
+        "currentFocus": "OpenLayers GIS module, Vue 3 micro-frontends (Module Federation), and queue-backed backend services.",
+        "aboutTitle": "Working between frontend craft and backend reliability.",
+        "aboutParagraphs": [
+          "I started out maintaining business-critical systems and migrating legacy SQL Server stored procedures into cleaner service layers. That experience taught me to optimize for code another engineer can debug six months later without guesswork.",
+          "At Hansa Ltda., I build CRM workflows and interactive web mapping features with Vue 3, OpenLayers, and Node.js microservices. Outside client work, I maintain open-source packages on NPM and have taught modern JavaScript framework courses."
+        ],
+        "teachingHighlight": {
+          "label": "Teaching",
+          "title": "Modern Web Development with JavaScript Frameworks",
+          "detail": "Instructor at JCI Líderes Gold Master (2024). Focused on component architecture, state management, and practical engineering."
+        }
+      }
+    }
   },
-  "skills": {
-    "frontend": [
-      { "name": "Vue / Nuxt", "level": "CORE" },
-      { "name": "React / Next.js", "level": "CORE" },
-      { "name": "Angular", "level": "ADVANCED" },
-      { "name": "TypeScript (Strict)", "level": "CORE" },
-      { "name": "JavaScript (ES6+)", "level": "CORE" },
-      { "name": "JQuery", "level": "CORE" }
-    ],
-    "backend": [
-      { "name": "Node.js / ExpressJS", "level": "CORE" },
-      { "name": "NestJS", "level": "CORE" },
-      { "name": "Laravel / PHP", "level": "ADVANCED" },
-      { "name": "Go (Golang) / Fiber", "level": "FAMILIAR" },
-      { "name": "Python", "level": "FAMILIAR" },
-      { "name": "Microservicios & REST APIs", "level": "CORE" },
-      { "name": "PostgreSQL / MySQL", "level": "CORE" },
-      { "name": "SQL Server", "level": "ADVANCED" },
-      { "name": "TypeORM", "level": "ADVANCED" },
-      { "name": "Firebase", "level": "ADVANCED" }
-    ],
-    "devops": [
-      { "name": "AWS (Cloud)", "level": "CORE" },
-      { "name": "Docker / K8s", "level": "CORE" },
-      { "name": "GitHub Actions / CI/CD", "level": "CORE" },
-      { "name": "RabbitMQ / Colas", "level": "FAMILIAR" },
-      { "name": "Git / Bash", "level": "CORE" }
-    ]
-  },
+  "skills": [
+    {
+      "id": "frontend",
+      "label": {
+        "es": "Frontend & Interfaces",
+        "en": "Frontend & UI"
+      },
+      "primary": {
+        "es": [
+          "Vue 3 / Nuxt",
+          "TypeScript",
+          "JavaScript (ES6+)",
+          "OpenLayers (GIS)"
+        ],
+        "en": [
+          "Vue 3 / Nuxt",
+          "TypeScript",
+          "JavaScript (ES6+)",
+          "OpenLayers (GIS)"
+        ]
+      },
+      "secondary": {
+        "es": [
+          "React / Next.js",
+          "Angular",
+          "Module Federation",
+          "jQuery (Legacy)"
+        ],
+        "en": [
+          "React / Next.js",
+          "Angular",
+          "Module Federation",
+          "jQuery (Legacy)"
+        ]
+      }
+    },
+    {
+      "id": "backend",
+      "label": {
+        "es": "Backend & Datos",
+        "en": "Backend & Data"
+      },
+      "primary": {
+        "es": [
+          "Node.js / Express",
+          "NestJS",
+          "PostgreSQL / MySQL",
+          "Microservicios & REST"
+        ],
+        "en": [
+          "Node.js / Express",
+          "NestJS",
+          "PostgreSQL / MySQL",
+          "Microservices & REST"
+        ]
+      },
+      "secondary": {
+        "es": [
+          "SQL Server",
+          "Laravel / PHP",
+          "TypeORM",
+          "Go / Fiber",
+          "Python",
+          "Firebase"
+        ],
+        "en": [
+          "SQL Server",
+          "Laravel / PHP",
+          "TypeORM",
+          "Go / Fiber",
+          "Python",
+          "Firebase"
+        ]
+      }
+    },
+    {
+      "id": "devops",
+      "label": {
+        "es": "Infraestructura & Flujo",
+        "en": "Infrastructure & Flow"
+      },
+      "primary": {
+        "es": [
+          "Docker",
+          "GitHub Actions / CI/CD",
+          "AWS",
+          "Git / Bash"
+        ],
+        "en": [
+          "Docker",
+          "GitHub Actions / CI/CD",
+          "AWS",
+          "Git / Bash"
+        ]
+      },
+      "secondary": {
+        "es": [
+          "Kubernetes",
+          "RabbitMQ / Colas",
+          "Despliegue en Linux"
+        ],
+        "en": [
+          "Kubernetes",
+          "RabbitMQ / Queues",
+          "Linux Server Deploys"
+        ]
+      }
+    }
+  ],
   "experience": [
     {
-      "role": "Full Stack Developer",
+      "id": "hansa",
       "company": "Hansa Ltda.",
       "location": "La Paz, Bolivia",
-      "period": "Dic. 2024 – Actualmente",
       "technologies": [
         "Vue 3",
         "OpenLayers",
+        "Module Federation",
         "TypeScript",
-        "NodeJS",
-        "Microservicios",
-        "CI/CD",
-        "Docker"
+        "Node.js",
+        "Docker",
+        "CI/CD"
       ],
-      "accomplishments": [
-        "Implementé nuevas funcionalidades en un CRM, diseñando e integrando nuevos componentes en el frontend.",
-        "Desarrollé e integré mapas interactivos con Vue3 OpenLayers, incluyendo dibujo de geocercas, planificación basada en zonas y herramientas de trazado avanzadas.",
-        "Refactoricé componentes clave del módulo de mapas en un CRM para mejorar rendimiento, mantenibilidad y experiencia del usuario.",
-        "Construí micro-componentes en Vue3 (module federation) para una integración descentralizada de nuevas funcionalidades.",
-        "Construí APIs y servicios backend para la gestión de mapas, geocercas y planificación, bajo una arquitectura de microservicios y comunicación por colas.",
-        "Reestructuré el módulo de planificación de visitas para lograr tiempos de carga significativamente más rápidos mediante carga progresiva y optimización de consultas.",
-        "Implementé y mantuve pipelines de CI/CD para los servicios relacionados con mapas y planificación.",
-        "Construí reportes visuales y exportables a Excel, mejorando la capacidad de análisis y la toma de decisiones del equipo."
-      ]
+      "i18n": {
+        "es": {
+          "role": "Full Stack Developer",
+          "period": "Dic. 2024 – Actualidad",
+          "summary": "Desarrollo de módulos CRM orientados a geolocalización, arquitectura modular en frontend y microservicios de soporte.",
+          "accomplishments": [
+            "Desarrollé módulos de mapas interactivos con Vue 3 y OpenLayers para dibujo de geocercas, planificación por zonas y herramientas de trazado.",
+            "Construí micro-componentes en Vue 3 mediante Module Federation para desplegar e integrar funcionalidades de forma descentralizada en el CRM.",
+            "Implementé APIs y servicios backend bajo microservicios con comunicación por colas para gestionar mapas, geocercas y agendas de visitas.",
+            "Reestructuré la planificación de visitas incorporando carga progresiva y optimización de consultas para reducir los tiempos de espera en pantalla.",
+            "Refactoricé componentes clave del módulo de mapas y desarrollé reportes visuales exportables a Excel, manteniendo pipelines de CI/CD con Docker."
+          ]
+        },
+        "en": {
+          "role": "Full Stack Developer",
+          "period": "Dec 2024 – Present",
+          "summary": "Building geolocation-driven CRM modules, federated frontend components, and supporting microservices.",
+          "accomplishments": [
+            "Built interactive mapping modules with Vue 3 and OpenLayers supporting geofence drawing, zone-based planning, and custom route tools.",
+            "Engineered Vue 3 micro-components with Module Federation to ship and integrate CRM features independently across teams.",
+            "Developed backend APIs and queue-based microservices for maps, geofences, and field-visit scheduling.",
+            "Restructured the visit-planning workflow using progressive loading and query optimization to significantly speed up initial load times.",
+            "Refactored core map components, built visual Excel-exportable reports, and maintained Dockerized CI/CD pipelines."
+          ]
+        }
+      }
     },
     {
-      "role": "Full Stack Developer Jr.",
+      "id": "stis",
       "company": "STIS & Bloomcker",
       "location": "La Paz, Bolivia",
-      "period": "Ene. 2023 – Dic. 2024",
       "technologies": [
         "Laravel",
         "PHP",
-        "SQL Server",
         "ExpressJS",
         "React",
         "Go",
-        "GitHub Actions",
-        "PostgreSQL"
+        "SQL Server",
+        "PostgreSQL",
+        "GitHub Actions"
       ],
-      "accomplishments": [
-        "Desarrollé y mantuve aplicaciones web utilizando Laravel, PHP y SQL Server, implementando nuevas funcionalidades según requerimientos del cliente.",
-        "Colaboré en la implementación de facturación electrónica para un sistema web de inventarios.",
-        "Colaboré en el mantenimiento de servicios web, APIs (PHP, ExpressJS) y aplicaciones existentes, asegurando su correcto funcionamiento.",
-        "Migré sistemas legacy a arquitectura moderna refactorizando procedimientos almacenados SQL a servicios monolito con frameworks modernos, mejorando rendimiento en gran porcentaje y reduciendo deuda técnica.",
-        "Lideré la refactorización de un sistema de avalúos bancarios (ExpressJS, React), reestructurando el funcionamiento del sistema y agregando nuevos flujos de trabajo.",
-        "Participé en la depuración y optimización de portales web bancarios con problemas de rendimiento.",
-        "Colaboré en el mantenimiento de una API multitenant de un sistema ecommerce en Go.",
-        "Administré bases de datos relacionales (SQL Server, MySQL, PostgreSQL) diseñando esquemas normalizados, stored procedures y optimización de queries complejas.",
-        "Diseñé e implementé pipelines de CI/CD con GitHub Actions, automatizando workflows de build y deployment automático desde repositorios GitHub hacia servidores de producción."
-      ]
+      "i18n": {
+        "es": {
+          "role": "Full Stack Developer Jr.",
+          "period": "Ene. 2023 – Dic. 2024",
+          "summary": "Modernización de sistemas empresariales y bancarios, facturación electrónica, optimización SQL y automatización de despliegues.",
+          "accomplishments": [
+            "Lideré la refactorización de un sistema de avalúos bancarios en ExpressJS y React, reorganizando flujos críticos y mejorando su mantenibilidad.",
+            "Migré lógica legacy desde procedimientos almacenados en SQL hacia servicios estructurados con frameworks modernos, reduciendo deuda técnica y cuellos de botella.",
+            "Implementé facturación electrónica en un sistema web de inventarios desarrollado con Laravel, PHP y SQL Server.",
+            "Depuré portales web bancarios con problemas de rendimiento y colaboré en el mantenimiento de una API multitenant de ecommerce en Go.",
+            "Diseñé esquemas relacionales en SQL Server, MySQL y PostgreSQL, y automaticé despliegues a producción mediante pipelines en GitHub Actions."
+          ]
+        },
+        "en": {
+          "role": "Full Stack Developer Jr.",
+          "period": "Jan 2023 – Dec 2024",
+          "summary": "Modernizing enterprise and banking software, electronic invoicing, SQL tuning, and deployment automation.",
+          "accomplishments": [
+            "Led the refactoring of a banking appraisal platform (ExpressJS, React), restructuring core workflows and adding new operational flows.",
+            "Migrated legacy SQL stored procedures into modern service layers, improving query performance and reducing technical debt.",
+            "Collaborated on electronic invoicing integration for an inventory platform built with Laravel, PHP, and SQL Server.",
+            "Debugged slow banking web portals and helped maintain a multitenant ecommerce API written in Go.",
+            "Managed relational schemas across SQL Server, MySQL, and PostgreSQL, and automated production releases with GitHub Actions pipelines."
+          ]
+        }
+      }
     }
   ],
   "projects": [
     {
+      "id": "vue-bottom-sheet",
       "year": "2025",
-      "category": "LIBRERÍA / OPEN SOURCE",
-      "status": "↑ DEPLOYED",
-      "title": "VUE BOTTOM SHEET WRAPPER",
-      "description": "Una librería en NPM moderna, ligera y altamente personalizable para implementar componentes bottom sheet en aplicaciones Vue. Soporta gestos táctiles fluidos, animaciones físicas nativas y personalización de temas.",
-      "tags": ["VUE", "TYPESCRIPT", "NPM", "CSS"],
-      "metric": "V2.0.0 PUBLICADA EN NPM",
+      "visual": "bottom-sheet",
+      "featured": true,
+      "private": false,
+      "tags": ["Vue 3", "TypeScript", "NPM", "CSS"],
       "links": {
         "github": "https://github.com/coderoycc/vue-bottom-sheet-wrapper",
         "demo": "https://coderoycc.github.io/bsw-demo/#/",
         "npm": "https://www.npmjs.com/package/@coderoycc/bottom-sheet-wrappers/v/2.0.0"
       },
-      "featured": true
+      "i18n": {
+        "es": {
+          "category": "Open Source · Paquete NPM",
+          "status": "v2.0.0 en NPM",
+          "title": "Vue Bottom Sheet Wrapper",
+          "description": "Librería ligera para Vue 3 enfocada en paneles deslizables (bottom sheets) con gestos táctiles, puntos de anclaje configurables, animaciones fluidas y personalización de temas sin dependencias pesadas.",
+          "highlight": "Publicada en NPM · Demo interactiva en vivo"
+        },
+        "en": {
+          "category": "Open Source · NPM Package",
+          "status": "v2.0.0 on NPM",
+          "title": "Vue Bottom Sheet Wrapper",
+          "description": "Lightweight Vue 3 library for draggable bottom sheets featuring touch gestures, configurable snap points, smooth physics transitions, and flexible theming without heavy dependencies.",
+          "highlight": "Published on NPM · Live interactive demo"
+        }
+      }
     },
     {
+      "id": "crm-gis",
+      "year": "2025",
+      "visual": "gis-map",
+      "featured": false,
+      "private": true,
+      "tags": ["Vue 3", "OpenLayers", "Module Federation", "Node.js", "Docker"],
+      "i18n": {
+        "es": {
+          "category": "Hansa Ltda. · Caso de estudio",
+          "status": "Código privado",
+          "title": "Módulo GIS & Planificación de Visitas",
+          "description": "Sistema cartográfico integrado en un CRM para trazar geocercas, organizar zonas comerciales y planificar visitas en campo. Construido con micro-componentes federados en Vue 3 y respaldado por microservicios con colas y carga progresiva.",
+          "highlight": "Geocercas interactivas · Carga progresiva y despliegue con CI/CD"
+        },
+        "en": {
+          "category": "Hansa Ltda. · Case Study",
+          "status": "Private codebase",
+          "title": "CRM GIS & Visit Planning Module",
+          "description": "Mapping module embedded inside a CRM for drawing geofences, managing sales territories, and scheduling field visits. Built with federated Vue 3 micro-components backed by queue-driven microservices and progressive data loading.",
+          "highlight": "Interactive geofencing · Progressive loading & CI/CD"
+        }
+      }
+    },
+    {
+      "id": "notification-system",
       "year": "2024",
-      "category": "BACKEND / ARQUITECTURA",
-      "status": "↑ DEPLOYED",
-      "title": "NOTIFICATION SYSTEM",
-      "description": "Una abstracción y arquitectura backend de un sistema de notificaciones multicanal flexible. Diseñado bajo principios de Clean Architecture para enviar notificaciones mediante push, emails y SMS desacoplando proveedores.",
-      "tags": ["TYPESCRIPT", "NODE", "CLEAN ARCHITECTURE"],
-      "metric": "ABSTRACCIÓN MULTICANAL",
+      "visual": "notifications",
+      "featured": false,
+      "private": false,
+      "tags": ["TypeScript", "Node.js", "Clean Architecture"],
       "links": {
         "github": "https://github.com/coderoycc/notifications"
       },
-      "featured": false
+      "i18n": {
+        "es": {
+          "category": "Backend · Open Source",
+          "status": "Repositorio público",
+          "title": "Notification System",
+          "description": "Arquitectura backend para centralizar envíos multicanal (push, email y SMS) desacoplando la lógica de dominio de los proveedores externos mediante puertos y adaptadores en TypeScript.",
+          "highlight": "Dominio desacoplado · Extensible a nuevos canales sin tocar el core"
+        },
+        "en": {
+          "category": "Backend · Open Source",
+          "status": "Public repo",
+          "title": "Notification System",
+          "description": "Backend architecture for multi-channel delivery (push, email, and SMS) using Clean Architecture ports and adapters so external providers can be swapped without touching domain logic.",
+          "highlight": "Decoupled domain · Pluggable delivery providers"
+        }
+      }
     },
     {
-      "year": "2023",
-      "category": "PLATAFORMA CORE",
-      "status": "CONFIDENTIAL",
-      "locked": true,
-      "title": "SISTEMA CORE BANCARIO V2",
-      "description": "Rediseño integral de la arquitectura de microservicios para el procesamiento de transacciones en tiempo real con baja latencia y alta disponibilidad. Código de propiedad exclusiva y sujeto a acuerdo de confidencialidad.",
-      "tags": ["NESTJS", "NODE", "TYPESCRIPT", "KUBERNETES"],
-      "metric": "10.000+ TRANSACCIONES / 99.99% DISPONIBILIDAD",
-      "featured": false
-    },
-    {
-      "year": "2023",
-      "category": "DEVOPS / CLOUD",
-      "status": "CONFIDENTIAL",
-      "locked": true,
-      "title": "ORQUESTADOR DE CI/CD",
-      "description": "Herramienta interna para la orquestación de despliegues multi-cloud automatizando validaciones de seguridad en entornos críticos integrados. Código de propiedad exclusiva del cliente.",
-      "tags": ["PYTHON", "JAVA", "AWS"],
-      "metric": "50 DEPLOYMENTS / HORA",
-      "featured": false
+      "id": "banking-appraisals",
+      "year": "2024",
+      "visual": "migration",
+      "featured": false,
+      "private": true,
+      "tags": ["ExpressJS", "React", "SQL Server", "GitHub Actions"],
+      "i18n": {
+        "es": {
+          "category": "STIS & Bloomcker · Caso de estudio",
+          "status": "Código privado",
+          "title": "Modernización de Avalúos Bancarios",
+          "description": "Refactorización integral de una plataforma de avalúos bancarios y migración de lógica atrapada en stored procedures SQL hacia APIs mantenibles en ExpressJS y vistas en React, con despliegues automatizados.",
+          "highlight": "Reducción de deuda técnica · Pipelines de producción en GitHub Actions"
+        },
+        "en": {
+          "category": "STIS & Bloomcker · Case Study",
+          "status": "Private codebase",
+          "title": "Banking Appraisals Modernization",
+          "description": "End-to-end refactoring of a banking appraisal platform, migrating legacy logic out of SQL stored procedures into structured ExpressJS APIs and React workflows with automated deployments.",
+          "highlight": "Reduced technical debt · Automated GitHub Actions releases"
+        }
+      }
     }
   ],
   "education": [
     {
-      "degree": "Licenciatura en Informática",
-      "institution": "Universidad Mayor de San Andrés",
-      "location": "Bolivia",
-      "year": "Graduado: 2023"
+      "year": "2023",
+      "institution": "Universidad Mayor de San Andrés (UMSA)",
+      "location": "La Paz, Bolivia",
+      "i18n": {
+        "es": {
+          "degree": "Licenciatura en Informática"
+        },
+        "en": {
+          "degree": "B.S. in Computer Science"
+        }
+      }
     },
     {
-      "degree": "Técnico Medio Paquetes Informáticos",
+      "year": "2017",
       "institution": "Instituto Técnico Cristo de la Concordia",
       "location": "Bolivia",
-      "year": "Graduado: 2017"
+      "i18n": {
+        "es": {
+          "degree": "Técnico Medio en Paquetes Informáticos"
+        },
+        "en": {
+          "degree": "Technical Diploma in Computer Systems"
+        }
+      }
     }
   ],
   "courses": [
     {
-      "name": "No Code AI Agent Builder",
+      "year": "2025",
+      "provider": "Big School",
+      "name": {
+        "es": "Desarrollo con IA",
+        "en": "AI-Assisted Software Development"
+      }
+    },
+    {
+      "year": "2025",
       "provider": "SimpliLearn SkillUp",
-      "year": "2025"
-    },
-    { "name": "Desarrollo con IA", "provider": "Big School", "year": "2025" },
-    {
-      "name": "Scrum Foundation Professional Certificate SFPC",
-      "provider": "Agile Scrum Foundation",
-      "year": "2023"
+      "name": {
+        "es": "No Code AI Agent Builder",
+        "en": "No Code AI Agent Builder"
+      }
     },
     {
-      "name": "Curso profesional de Deploy en Servidores",
-      "provider": "Código Facilito",
-      "year": "2023"
-    },
-    {
-      "name": "Curso profesional de Angular",
-      "provider": "Código Facilito",
-      "year": "2022"
-    },
-    {
-      "name": "Curso profesional de Bases de Datos",
-      "provider": "Código Facilito",
-      "year": "2022"
-    }
-  ],
-  "trainings": [
-    {
-      "name": "Capacitación Business Intelligence",
+      "year": "2024",
       "provider": "Alura Latam",
-      "year": "2024"
+      "name": {
+        "es": "Capacitación en Business Intelligence",
+        "en": "Business Intelligence Training"
+      }
     },
     {
-      "name": "Capacitación Idioma extranjero Inglés Nivel B1-2",
+      "year": "2024",
       "provider": "JCI Gold Master",
-      "year": "2024"
+      "name": {
+        "es": "Inglés Nivel B1–B2",
+        "en": "English Proficiency (B1–B2)"
+      }
     },
     {
-      "name": "Docente en curso: 'Desarrollo Web Moderno con Frameworks JavaScript'",
-      "provider": "JCI Lideres Gold Master",
-      "year": "2024"
+      "year": "2023",
+      "provider": "Agile Scrum Foundation",
+      "name": {
+        "es": "Scrum Foundation Professional Certificate (SFPC)",
+        "en": "Scrum Foundation Professional Certificate (SFPC)"
+      }
+    },
+    {
+      "year": "2023",
+      "provider": "Código Facilito",
+      "name": {
+        "es": "Curso profesional de Deploy en Servidores",
+        "en": "Professional Server Deployment Course"
+      }
+    },
+    {
+      "year": "2022",
+      "provider": "Código Facilito",
+      "name": {
+        "es": "Curso profesional de Angular y Bases de Datos",
+        "en": "Professional Angular & Databases Courses"
+      }
     }
   ]
 }

@@ -5,38 +5,44 @@
     <ExperienceSection />
     <TechStack />
     <AboutSection />
-    <EducationSection />
     <ContactSection />
   </div>
 </template>
 
 <script setup lang="ts">
-import ContactSection from '~/components/sections/ContactSection.vue';
-import FeaturedProjects from '~/components/sections/FeaturedProjects.vue';
-import HeroSection from '~/components/sections/HeroSection.vue';
-import AboutSection from '~/components/sections/AboutSection.vue';
-import TechStack from '~/components/sections/TechStack.vue';
-import ExperienceSection from '~/components/sections/ExperienceSection.vue';
-import EducationSection from '~/components/sections/EducationSection.vue';
+import HeroSection from '~/components/sections/HeroSection.vue'
+import FeaturedProjects from '~/components/sections/FeaturedProjects.vue'
+import ExperienceSection from '~/components/sections/ExperienceSection.vue'
+import TechStack from '~/components/sections/TechStack.vue'
+import AboutSection from '~/components/sections/AboutSection.vue'
+import ContactSection from '~/components/sections/ContactSection.vue'
+import { usePortfolioData } from '~/composables/usePortfolioData'
+import { useScrollReveal } from '~/composables/useScrollReveal'
+
+const { locale, ui } = usePortfolioData()
+
+useScrollReveal()
 
 useSeoMeta({
-  title: 'Roberto Carlos Chambi — Full Stack Developer & DevOps Engineer',
-  description: 'Full Stack Developer & DevOps Engineer with 3+ years of experience. Specialized in Vue.js, TypeScript, Node.js, NestJS, Docker and AWS. Open to full-time remote roles worldwide.',
-  ogTitle: 'Roberto Carlos Chambi — Full Stack Developer & DevOps Engineer',
-  ogDescription: 'Full Stack Developer & DevOps Engineer building scalable systems with precision. Available for remote roles. Vue · NestJS · TypeScript · Docker · AWS.',
+  title: () => ui.value.seo.title,
+  description: () => ui.value.seo.description,
+  ogTitle: () => ui.value.seo.title,
+  ogDescription: () => ui.value.seo.ogDescription,
   ogImage: '/og-image.jpg',
   ogType: 'website',
   ogUrl: 'https://coderoycc.github.io',
   twitterCard: 'summary_large_image',
-  twitterTitle: 'Roberto Carlos Chambi — Full Stack Developer & DevOps Engineer',
-  twitterDescription: 'Full Stack Developer & DevOps Engineer. Available for remote roles. Vue · NestJS · TypeScript · Docker · AWS.',
+  twitterTitle: () => ui.value.seo.title,
+  twitterDescription: () => ui.value.seo.ogDescription,
   twitterImage: '/og-image.jpg',
   robots: 'index, follow',
   author: 'Roberto Carlos Chambi Calizaya',
 })
 
 useHead({
-  htmlAttrs: { lang: 'en' },
+  htmlAttrs: {
+    lang: () => locale.value,
+  },
   link: [
     { rel: 'canonical', href: 'https://coderoycc.github.io' },
   ],
@@ -55,11 +61,9 @@ useHead({
           'https://www.linkedin.com/in/rcchambi4',
         ],
         knowsAbout: [
-          'Vue.js', 'Nuxt.js', 'React', 'TypeScript', 'Node.js',
-          'NestJS', 'Docker', 'Kubernetes', 'AWS', 'PostgreSQL',
-          'CI/CD', 'Microservices', 'DevOps',
+          'Vue.js', 'Nuxt.js', 'TypeScript', 'OpenLayers', 'Node.js',
+          'NestJS', 'Docker', 'AWS', 'PostgreSQL', 'CI/CD',
         ],
-        description: 'Full Stack Developer & DevOps Engineer with 3+ years of experience designing and developing scalable end-to-end web applications. Available for remote work.',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'La Paz',

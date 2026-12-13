@@ -1,210 +1,187 @@
 <template>
-  <section id="education" class="education section-padding">
-    <div class="container">
-      <SectionHeader number="05" title="Education & Certifications" />
-
-      <!-- Education Grid -->
-      <div class="education__grid reveal reveal--up">
-        <div
-          v-for="(edu, i) in education"
-          :key="i"
-          class="edu-card"
-        >
-          <span class="edu-card__year">{{ edu.year }}</span>
-          <h3 class="edu-card__degree">{{ edu.degree }}</h3>
-          <p class="edu-card__institution">{{ edu.institution }}</p>
-          <span class="edu-card__location">{{ edu.location }}</span>
-        </div>
-      </div>
-
-      <!-- Certifications & Courses -->
-      <div class="education__certs reveal reveal--up reveal--delay-1">
-        <h4 class="education__sub-title">COURSES & CERTIFICATIONS</h4>
-        <div class="cert-list">
-          <div
-            v-for="(course, i) in courses"
-            :key="i"
-            class="cert-item"
-          >
-            <span class="cert-item__year">{{ course.year }}</span>
-            <div class="cert-item__body">
-              <span class="cert-item__name">{{ course.name }}</span>
-              <span class="cert-item__provider">{{ course.provider }}</span>
-            </div>
+  <div class="edu-block">
+    <div class="edu-group">
+      <h3 class="edu-group__heading">{{ ui.sections.educationTitle }}</h3>
+      <ul class="edu-degrees">
+        <li v-for="(edu, index) in education" :key="index" class="edu-degree">
+          <div class="edu-degree__top">
+            <h4 class="edu-degree__title">{{ edu.degree }}</h4>
+            <span class="edu-degree__year">{{ edu.year }}</span>
           </div>
-        </div>
-      </div>
-
-      <!-- Trainings & Other -->
-      <div class="education__trainings reveal reveal--up reveal--delay-2">
-        <h4 class="education__sub-title">TRAINING & TEACHING</h4>
-        <div class="cert-list">
-          <div
-            v-for="(training, i) in trainings"
-            :key="i"
-            class="cert-item"
-          >
-            <span class="cert-item__year">{{ training.year }}</span>
-            <div class="cert-item__body">
-              <span class="cert-item__name">{{ training.name }}</span>
-              <span class="cert-item__provider">{{ training.provider }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
+          <p class="edu-degree__inst">
+            {{ edu.institution }} · {{ edu.location }}
+          </p>
+        </li>
+      </ul>
     </div>
-  </section>
+
+    <div class="edu-group">
+      <div class="edu-group__head-row">
+        <h3 class="edu-group__heading">{{ ui.sections.coursesTitle }}</h3>
+        <button
+          v-if="courses.length > DEFAULT_VISIBLE"
+          type="button"
+          class="edu-toggle"
+          @click="expanded = !expanded"
+        >
+          {{ expanded ? ui.sections.hideCourses : `${ui.sections.showAllCourses} (${courses.length})` }}
+        </button>
+      </div>
+
+      <ul class="edu-courses">
+        <li
+          v-for="(course, index) in visibleCourses"
+          :key="index"
+          class="edu-course"
+        >
+          <span class="edu-course__year">{{ course.year }}</span>
+          <div class="edu-course__info">
+            <span class="edu-course__name">{{ course.name }}</span>
+            <span class="edu-course__provider">{{ course.provider }}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-import SectionHeader from '~/components/ui/SectionHeader.vue';
-import { usePortfolioData } from '~/composables/usePortfolioData';
+import { computed, ref } from 'vue'
+import { usePortfolioData } from '~/composables/usePortfolioData'
 
-const { getEducation, getCourses, getTrainings } = usePortfolioData();
-const education = getEducation();
-const courses = getCourses();
-const trainings = getTrainings();
+const { education, courses, ui } = usePortfolioData()
+
+const DEFAULT_VISIBLE = 4
+const expanded = ref(false)
+
+const visibleCourses = computed(() =>
+  expanded.value ? courses.value : courses.value.slice(0, DEFAULT_VISIBLE)
+)
 </script>
 
 <style scoped>
-/* ── EDUCATION GRID ── */
-.education__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-4);
-  margin-bottom: var(--space-12);
-}
-
-.edu-card {
-  background: var(--color-surface-level1);
-  border: 1px solid var(--color-border);
-  border-top: 2px solid var(--color-accent-blue);
-  border-radius: var(--radius-md);
-  padding: var(--space-6);
+.edu-block {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  transition: var(--transition-fast);
+  gap: var(--space-8);
 }
 
-.edu-card:hover {
-  background: var(--color-accent-blue-05);
-  border-color: var(--color-accent-blue-40);
-}
-
-.edu-card__year {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-xs);
-  color: var(--color-accent-blue);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
-.edu-card__degree {
-  font-family: var(--font-family-display);
-  font-size: var(--text-xl);
-  font-weight: 700;
-  color: var(--color-text-primary);
-  line-height: 1.3;
-}
-
-.edu-card__institution {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-md);
-  color: var(--color-text-secondary);
-  margin-top: var(--space-1);
-}
-
-.edu-card__location {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-/* ── SUBTITLE ── */
-.education__sub-title {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-sm);
-  color: var(--color-accent-blue);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.edu-group__head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
   margin-bottom: var(--space-4);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--color-border);
 }
 
-/* ── CERTS ── */
-.education__certs,
-.education__trainings {
-  margin-bottom: var(--space-10);
+.edu-group__heading {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  color: var(--color-accent-amber-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-4);
 }
 
-.cert-list {
+.edu-group__head-row .edu-group__heading {
+  margin-bottom: 0;
+}
+
+.edu-degrees {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: var(--space-3);
 }
 
-.cert-item {
+.edu-degree {
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-surface-level1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.edu-degree__top {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-6);
-  padding: var(--space-4) var(--space-3);
-  border-bottom: 1px solid var(--color-border);
-  border-left: 2px solid transparent;
-  transition: var(--transition-fast);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: 4px;
 }
 
-.cert-item:hover {
-  border-left-color: var(--color-accent-blue);
-  background: var(--color-accent-blue-05);
-  padding-left: var(--space-4);
+.edu-degree__title {
+  font-family: var(--font-family-sans);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 
-.cert-item__year {
+.edu-degree__year {
   font-family: var(--font-family-mono);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
-  letter-spacing: 0.08em;
-  min-width: 40px;
-  padding-top: 2px;
   flex-shrink: 0;
 }
 
-.cert-item__body {
+.edu-degree__inst {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.edu-courses {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  flex: 1;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.edu-course {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.edu-course__year {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  width: 38px;
+  flex-shrink: 0;
+}
+
+.edu-course__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
-.cert-item__name {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-md);
-  color: var(--color-text-primary);
-  line-height: 1.4;
-}
-
-.cert-item__provider {
-  font-family: var(--font-family-mono);
+.edu-course__name {
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  color: var(--color-text-primary);
 }
 
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .education__grid {
-    grid-template-columns: 1fr;
-  }
+.edu-course__provider {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+}
 
-  .cert-item {
-    gap: var(--space-4);
-  }
+.edu-toggle {
+  border: 0;
+  background: transparent;
+  font-family: var(--font-family-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: color var(--transition-fast);
+}
+
+.edu-toggle:hover {
+  color: var(--color-accent-blue-soft);
 }
 </style>

@@ -1,44 +1,58 @@
-import { onMounted, onUnmounted } from 'vue'
+import { nextTick, onMounted, onUnmounted } from 'vue'
 
 /**
- * useScrollReveal — Intersection Observer para animaciones de entrada al scroll.
- * Uso: llamar en onMounted de cualquier componente que quiera reveal animations.
+ * useScrollReveal — Un único IntersectionObserver por página.
+ * Se invoca una vez en la vista principal en lugar de instanciar
+ * múltiples observers por componente.
  */
 export const useScrollReveal = () => {
   let observer: IntersectionObserver | null = null
 
-  const init = () => {
-    if (typeof window === 'undefined') return
+  const observeAll = () => {
+    if (!import.meta.client) return
+
+    observer?.disconnect()
+
+    const targets = document.querySelectorAll('.reveal, .reveal--line')
+    if (!targets.length) return
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('reveal--visible'))
+      return
+    }
 
     observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('reveal--visible')
-            observer?.unobserve(entry.target) // animación solo una vez
+            observer?.unobserve(entry.target)
           }
         })
       },
       {
         threshold: 0.08,
-        rootMargin: '0px 0px -40px 0px',
+        rootMargin: '0px 0px -36px 0px',
       }
     )
 
-    // Observar todos los elementos marcados con la clase reveal
-    document.querySelectorAll('.reveal').forEach((el) => {
-      observer!.observe(el)
+    targets.forEach((el) => {
+      if (!el.classList.contains('reveal--visible')) {
+        observer?.observe(el)
+      }
     })
   }
 
-  onMounted(() => {
-    // Pequeño delay para asegurar que el DOM esté listo
-    setTimeout(init, 50)
+  onMounted(async () => {
+    await nextTick()
+    requestAnimationFrame(observeAll)
   })
 
   onUnmounted(() => {
     observer?.disconnect()
+    observer = null
   })
 
-  return { init }
+  return { refresh: observeAll }
 }

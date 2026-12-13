@@ -1,96 +1,202 @@
 <template>
   <header class="app-header" :class="{ 'app-header--scrolled': isScrolled }">
     <div class="container app-header__container">
+      <!-- Wordmark limpio sin <RC/> -->
+      <NuxtLink to="/" class="brand-mark" aria-label="Roberto Chambi">
+        <span class="brand-mark__full">Roberto Chambi</span>
+        <span class="brand-mark__compact">R. Chambi</span>
+        <span class="brand-mark__dot">.</span>
+      </NuxtLink>
 
-      <!-- Logo: monograma de iniciales estilo código -->
-      <a href="#" class="logo" aria-label="Roberto Carlos - Inicio">
-        <span class="logo__bracket">&lt;</span>
-        <span class="logo__initials">RC</span>
-        <span class="logo__bracket">/&gt;</span>
-      </a>
-
-      <!-- Navegación central -->
-      <nav class="app-header__nav" aria-label="Main navigation">
-        <a href="#proyectos" class="app-header__link">Projects</a>
-        <a href="#experiencia" class="app-header__link">Experience</a>
-        <a href="#stack" class="app-header__link">Stack</a>
-        <a href="#sobre-mi" class="app-header__link">About</a>
-        <a href="#contacto" class="app-header__link">Contact</a>
+      <!-- Navegación principal con scroll spy -->
+      <nav class="app-header__nav" :aria-label="ui.nav.projects">
+        <a
+          v-for="item in navItems"
+          :key="item.id"
+          :href="`/#${item.id}`"
+          class="app-header__link"
+          :class="{ 'app-header__link--active': activeSection === item.id }"
+        >
+          {{ item.label }}
+        </a>
       </nav>
 
-      <!-- Acción principal -->
-      <div class="app-header__actions">
-        <!-- Indicador disponible (desktop) -->
-        <a href="#contacto" class="app-header__status" aria-label="Available for hire - Contact">
-          <span class="status-dot status-dot--green"></span>
-          <span class="app-header__status-text">Available</span>
-        </a>
+      <!-- Controles derecha: selector de idioma + menú móvil -->
+      <div class="app-header__right">
+        <div
+          class="lang-switch"
+          role="group"
+          :aria-label="ui.nav.switchLang"
+        >
+          <span
+            class="lang-switch__thumb"
+            :class="{ 'lang-switch__thumb--en': locale === 'en' }"
+            aria-hidden="true"
+          ></span>
+          <button
+            type="button"
+            class="lang-switch__btn"
+            :class="{ 'is-active': locale === 'es' }"
+            :aria-pressed="locale === 'es'"
+            @click="setLocale('es')"
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            class="lang-switch__btn"
+            :class="{ 'is-active': locale === 'en' }"
+            :aria-pressed="locale === 'en'"
+            @click="setLocale('en')"
+          >
+            EN
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="app-header__hamburger"
+          :class="{ 'is-open': menuOpen }"
+          :aria-label="menuOpen ? ui.nav.closeMenu : ui.nav.openMenu"
+          :aria-expanded="menuOpen"
+          @click="menuOpen = !menuOpen"
+        >
+          <span></span>
+          <span></span>
+        </button>
       </div>
-
-      <!-- Hamburger mobile -->
-      <button class="app-header__hamburger" :class="{ 'is-open': menuOpen }" aria-label="Abrir menú"
-        :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
     </div>
 
-    <!-- Mobile menu drawer -->
+    <!-- Barra ultrafina de progreso de lectura -->
+    <div class="app-header__progress" aria-hidden="true">
+      <div
+        class="app-header__progress-bar"
+        :style="{ transform: `scaleX(${scrollProgress})` }"
+      ></div>
+    </div>
+
+    <!-- Menú móvil -->
     <Transition name="menu-slide">
-      <div v-if="menuOpen" class="app-header__mobile-menu" role="navigation" aria-label="Menú móvil">
-        <a href="#proyectos" class="app-header__mobile-link" @click="menuOpen = false">Projects</a>
-        <a href="#experiencia" class="app-header__mobile-link" @click="menuOpen = false">Experience</a>
-        <a href="#stack" class="app-header__mobile-link" @click="menuOpen = false">Stack</a>
-        <a href="#sobre-mi" class="app-header__mobile-link" @click="menuOpen = false">About</a>
-        <a href="#contacto" class="app-header__mobile-link" @click="menuOpen = false">Contact</a>
-        <div class="app-header__mobile-cta">
-          <a href="#contacto" class="app-header__mobile-status-link" @click="menuOpen = false">
-            <span class="status-dot status-dot--green"></span>
-            <span class="app-header__status-text">Available for remote work</span>
-          </a>
-        </div>
-      </div>
+      <nav
+        v-if="menuOpen"
+        class="app-header__mobile-menu"
+        aria-label="Mobile navigation"
+      >
+        <a
+          v-for="item in navItems"
+          :key="item.id"
+          :href="`/#${item.id}`"
+          class="app-header__mobile-link"
+          :class="{ 'is-active': activeSection === item.id }"
+          @click="menuOpen = false"
+        >
+          {{ item.label }}
+        </a>
+      </nav>
     </Transition>
   </header>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
-import BaseButton from '~/components/ui/BaseButton.vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useLocale } from '~/composables/useLocale'
+import { usePortfolioData } from '~/composables/usePortfolioData'
 
-const menuOpen = ref(false);
-const isScrolled = ref(false);
+const { locale, setLocale } = useLocale()
+const { ui } = usePortfolioData()
+
+const menuOpen = ref(false)
+const isScrolled = ref(false)
+const scrollProgress = ref(0)
+const activeSection = ref<string>('')
+
+const navItems = computed(() => [
+  { id: 'projects', label: ui.value.nav.projects },
+  { id: 'experience', label: ui.value.nav.experience },
+  { id: 'stack', label: ui.value.nav.stack },
+  { id: 'about', label: ui.value.nav.about },
+  { id: 'contact', label: ui.value.nav.contact },
+])
+
+let sectionObserver: IntersectionObserver | null = null
 
 function handleScroll() {
-  isScrolled.value = window.scrollY > 20;
+  const y = window.scrollY
+  isScrolled.value = y > 16
+
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+  scrollProgress.value = maxScroll > 0 ? Math.min(Math.max(y / maxScroll, 0), 1) : 0
+
+  if (y < 240) {
+    activeSection.value = ''
+  }
 }
 
-onMounted(() => window.addEventListener('scroll', handleScroll, { passive: true }));
-onUnmounted(() => window.removeEventListener('scroll', handleScroll));
+function handleKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && menuOpen.value) {
+    menuOpen.value = false
+  }
+}
+
+onMounted(() => {
+  handleScroll()
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('keydown', handleKeydown)
+
+  const sections = ['projects', 'experience', 'stack', 'about', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => Boolean(el))
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+
+        if (visible[0]?.target.id) {
+          activeSection.value = visible[0].target.id
+        }
+      },
+      {
+        rootMargin: '-32% 0px -55% 0px',
+        threshold: [0.1, 0.35],
+      }
+    )
+
+    sections.forEach((sec) => sectionObserver?.observe(sec))
+  }
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('keydown', handleKeydown)
+  sectionObserver?.disconnect()
+})
 </script>
 
 <style scoped>
-/* ── BASE ── */
 .app-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 100;
-  background-color: var(--color-surface-overlay-header);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: transparent;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    backdrop-filter 0.25s ease;
 }
 
 .app-header--scrolled {
-  border-bottom-color: var(--color-border);
+  background-color: var(--color-surface-overlay-header);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--color-border-subtle);
 }
 
-/* ── CONTENEDOR ── */
 .app-header__container {
   height: var(--header-height);
   display: flex;
@@ -99,72 +205,104 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
   gap: var(--space-6);
 }
 
+.brand-mark__compact {
+  display: none;
+}
+
 /* ── NAV ── */
 .app-header__nav {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 28px;
 }
 
 .app-header__link {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-base);
+  position: relative;
+  font-family: var(--font-family-sans);
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text-secondary);
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
-  transition: var(--transition-fast);
+  padding: 6px 2px;
+  transition: color var(--transition-fast);
 }
 
-.app-header__link:hover {
+.app-header__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--color-accent-blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.app-header__link:hover,
+.app-header__link--active {
   color: var(--color-text-primary);
-  border-bottom-color: var(--color-accent-blue);
 }
 
-/* ── ACTIONS ── */
-.app-header__actions {
+.app-header__link--active::after {
+  transform: scaleX(1);
+}
+
+/* ── CONTROLES DERECHA ── */
+.app-header__right {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-3);
   flex-shrink: 0;
 }
 
-/* Status indicator */
-.app-header__status {
-  display: none;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.app-header__status-text {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-sm);
-  color: var(--color-accent-green);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.app-header__status {
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.app-header__status:hover .app-header__status-text {
-  text-decoration: underline;
-}
-
-.app-header__mobile-status-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  text-decoration: none;
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-surface-2);
+/* ── SELECTOR ES / EN ── */
+.lang-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-level1);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  width: 78px;
+}
+
+.lang-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface-level3);
+  border: 1px solid var(--color-border-strong);
+  transition: transform 0.25s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.lang-switch__thumb--en {
+  transform: translateX(100%);
+}
+
+.lang-switch__btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-family-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  height: 24px;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.lang-switch__btn.is-active,
+.lang-switch__btn:hover {
+  color: var(--color-text-primary);
 }
 
 /* ── HAMBURGER ── */
@@ -172,88 +310,87 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
   display: none;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 5px;
   width: 36px;
   height: 36px;
-  padding: 6px;
-  background: none;
+  background: var(--color-surface-level1);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: border-color 0.2s ease;
-  flex-shrink: 0;
+  transition: border-color var(--transition-fast);
 }
 
 .app-header__hamburger:hover {
-  border-color: var(--color-accent-blue);
+  border-color: var(--color-border-strong);
 }
 
 .app-header__hamburger span {
   display: block;
-  width: 100%;
+  width: 16px;
   height: 1.5px;
-  background: var(--color-text-secondary);
-  border-radius: 2px;
-  transition: all 0.25s ease;
-  transform-origin: center;
+  background-color: var(--color-text-primary);
+  transition: transform 0.24s var(--ease-out-expo);
 }
 
 .app-header__hamburger.is-open span:nth-child(1) {
-  transform: translateY(6.5px) rotate(45deg);
+  transform: translateY(3.25px) rotate(45deg);
 }
 
 .app-header__hamburger.is-open span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
+  transform: translateY(-3.25px) rotate(-45deg);
 }
 
-.app-header__hamburger.is-open span:nth-child(3) {
-  transform: translateY(-6.5px) rotate(-45deg);
+/* ── BARRA DE PROGRESO ── */
+.app-header__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  pointer-events: none;
 }
 
-/* ── MOBILE MENU ── */
+.app-header__progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent-blue) 0%, var(--color-accent-amber) 100%);
+  opacity: 0.85;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ── MENÚ MÓVIL ── */
 .app-header__mobile-menu {
   display: flex;
   flex-direction: column;
-  padding: var(--space-4) var(--space-6) var(--space-6);
-  border-top: 1px solid var(--color-border);
+  padding: var(--space-3) var(--container-padding-x) var(--space-5);
   background-color: var(--color-surface-overlay-menu-mobile);
-  gap: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .app-header__mobile-link {
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-sans);
   font-size: var(--text-md);
+  font-weight: 500;
   color: var(--color-text-secondary);
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--color-border);
-  transition: color 0.2s ease;
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: color var(--transition-fast);
 }
 
-.app-header__mobile-link:hover {
-  color: var(--color-accent-blue);
+.app-header__mobile-link:last-child {
+  border-bottom: none;
 }
 
-.app-header__mobile-cta {
-  margin-top: var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+.app-header__mobile-link:hover,
+.app-header__mobile-link.is-active {
+  color: var(--color-text-primary);
 }
 
-.app-header__mobile-status {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-/* ── TRANSICIÓN DEL MENÚ ── */
 .menu-slide-enter-active,
 .menu-slide-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.24s var(--ease-out-expo);
 }
 
 .menu-slide-enter-from,
@@ -262,13 +399,8 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
   transform: translateY(-8px);
 }
 
-/* ── RESPONSIVE ── */
-
-/* Mobile: hasta 768px */
-@media (max-width: 768px) {
-
-  .app-header__nav,
-  .app-header__actions {
+@media (max-width: 820px) {
+  .app-header__nav {
     display: none;
   }
 
@@ -277,34 +409,18 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
   }
 }
 
-/* Tablet: 769px - 1023px → mostrar nav, ocultar status */
-@media (min-width: 769px) {
+@media (min-width: 821px) {
   .app-header__mobile-menu {
-    display: none !important;
-  }
-
-  .app-header__hamburger {
     display: none;
-  }
-
-  .app-header__actions {
-    display: flex;
-  }
-
-  .app-header__nav {
-    display: flex;
-    gap: var(--space-6);
   }
 }
 
-/* Desktop: desde 1024px → mostrar status dot */
-@media (min-width: 1024px) {
-  .app-header__status {
-    display: flex;
+@media (max-width: 420px) {
+  .brand-mark__full {
+    display: none;
   }
-
-  .app-header__nav {
-    gap: 36px;
+  .brand-mark__compact {
+    display: inline;
   }
 }
 </style>

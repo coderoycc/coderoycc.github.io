@@ -1,269 +1,177 @@
 <template>
-  <section id="experiencia" class="experience section-padding">
+  <section id="experience" class="experience section-padding section-divider">
     <div class="container">
-      <SectionHeader number="02" title="Professional Experience" />
+      <SectionHeader
+        :eyebrow="ui.sections.experienceEyebrow"
+        :title="ui.sections.experienceTitle"
+        :subtitle="ui.sections.experienceSubtitle"
+      />
 
-      <div class="experience__timeline">
-        <div
+      <div class="experience__list">
+        <article
           v-for="(job, index) in experience"
-          :key="index"
-          class="experience__item reveal reveal--up"
-          :class="`reveal--delay-${index + 1}`"
+          :key="job.id"
+          class="exp-entry reveal"
+          :class="`reveal--delay-${Math.min(index + 1, 3)}`"
         >
-          <!-- Línea vertical decorativa -->
-          <div class="experience__line" aria-hidden="true"></div>
-
-          <!-- Lado izquierdo: Metadatos -->
-          <div class="experience__meta">
-            <span class="experience__period">{{ job.period }}</span>
-            <h4 class="experience__company">{{ job.company.toUpperCase() }}</h4>
-            <span class="experience__location">{{ job.location.toUpperCase() }}</span>
+          <!-- Columna izquierda sticky: empresa y fechas -->
+          <div class="exp-entry__meta">
+            <span
+              class="exp-entry__period"
+              :class="{ 'exp-entry__period--current': index === 0 }"
+            >
+              {{ job.period }}
+            </span>
+            <h3 class="exp-entry__company">{{ job.company }}</h3>
+            <span class="exp-entry__location">{{ job.location }}</span>
           </div>
 
-          <!-- Nodo del timeline -->
-          <div class="experience__node">
-            <div class="experience__node-dot"></div>
-          </div>
+          <!-- Columna derecha: rol, contexto y logros -->
+          <div class="exp-entry__content">
+            <h4 class="exp-entry__role">{{ job.role }}</h4>
+            <p class="exp-entry__summary">{{ job.summary }}</p>
 
-          <!-- Lado derecho: Detalles del rol -->
-          <div class="experience__content">
-            <h3 class="experience__role">{{ job.role.toUpperCase() }}</h3>
-
-            <ul class="experience__list">
+            <ul class="exp-entry__points">
               <li
-                v-for="(accomplishment, accIndex) in job.accomplishments"
-                :key="accIndex"
-                class="experience__list-item"
+                v-for="(point, pIndex) in job.accomplishments"
+                :key="pIndex"
+                class="exp-entry__point"
               >
-                {{ accomplishment }}
+                {{ point }}
               </li>
             </ul>
 
-            <div class="experience__tags" v-if="job.technologies && job.technologies.length">
-              <span
-                v-for="tech in job.technologies"
-                :key="tech"
-                class="experience__tag"
-              >
-                {{ tech.toUpperCase() }}
-              </span>
+            <div class="exp-entry__tags">
+              <TechTag v-for="tech in job.technologies" :key="tech">
+                {{ tech }}
+              </TechTag>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import SectionHeader from '~/components/ui/SectionHeader.vue';
-import { usePortfolioData } from '~/composables/usePortfolioData';
-import { useScrollReveal } from '~/composables/useScrollReveal';
+import SectionHeader from '~/components/ui/SectionHeader.vue'
+import TechTag from '~/components/ui/TechTag.vue'
+import { usePortfolioData } from '~/composables/usePortfolioData'
 
-const { getExperience } = usePortfolioData();
-const experience = getExperience();
-
-useScrollReveal();
+const { experience, ui } = usePortfolioData()
 </script>
 
 <style scoped>
-.experience {
-  position: relative;
-  overflow: hidden;
-}
-
-.experience__timeline {
+.experience__list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
-  position: relative;
-  margin-top: var(--space-8);
 }
 
-.experience__item {
+.exp-entry {
   display: grid;
-  grid-template-columns: 240px 40px 1fr;
-  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
-/* Línea vertical central */
-.experience__line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 260px;
-  width: 1px;
-  background-color: var(--color-border);
-  z-index: 1;
+.exp-entry:first-child {
+  padding-top: 0;
+  border-top: none;
 }
 
-.experience__item:last-child .experience__line {
-  bottom: auto;
-  height: 24px;
+.exp-entry:last-child {
+  padding-bottom: 0;
 }
 
-/* Lado izquierdo */
-.experience__meta {
+@media (min-width: 840px) {
+  .exp-entry {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: var(--space-12);
+    padding: var(--space-10) 0;
+  }
+
+  .exp-entry__meta {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+    align-self: start;
+  }
+}
+
+.exp-entry__meta {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  padding-right: var(--space-4);
+  gap: 6px;
+}
+
+.exp-entry__period {
   font-family: var(--font-family-mono);
-  padding-top: var(--space-2);
-}
-
-.experience__period {
-  font-size: var(--text-base);
-  color: var(--color-accent-blue);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  margin-bottom: var(--space-1);
-}
-
-.experience__company {
-  font-size: var(--text-lg);
-  color: var(--color-text-primary);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  margin: 0 0 var(--space-1) 0;
-}
-
-.experience__location {
   font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  letter-spacing: 0.05em;
+  color: var(--color-accent-blue-soft);
 }
 
-/* Nodo */
-.experience__node {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding-top: 10px;
-  z-index: 2;
-  position: relative;
+.exp-entry__period--current {
+  color: var(--color-accent-amber-soft);
 }
 
-.experience__node-dot {
-  width: 10px;
-  height: 10px;
-  background-color: var(--color-surface-base);
-  border: 2px solid var(--color-accent-blue);
-  border-radius: var(--radius-full);
-  transition: var(--transition-fast);
-}
-
-.experience__item:hover .experience__node-dot {
-  background-color: var(--color-accent-blue);
-  box-shadow: var(--shadow-glow-blue-sm);
-}
-
-/* Lado derecho */
-.experience__content {
-  background-color: var(--color-surface-level1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-6) var(--space-8);
-  margin-left: var(--space-4);
-  transition: var(--transition-fast);
-}
-
-.experience__item:hover .experience__content {
-  background-color: var(--color-surface-level2);
-  border-color: #2A2A40;
-}
-
-.experience__role {
+.exp-entry__company {
   font-family: var(--font-family-display);
   font-size: var(--text-xl);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-text-primary);
-  letter-spacing: 0.02em;
-  margin: 0 0 var(--space-5) 0;
 }
 
-.experience__list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--space-6) 0;
+.exp-entry__location {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+}
+
+.exp-entry__role {
+  font-family: var(--font-family-sans);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.exp-entry__summary {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin-bottom: var(--space-6);
+  max-width: 64ch;
+}
+
+.exp-entry__points {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  margin-bottom: var(--space-6);
 }
 
-.experience__list-item {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-base);
+.exp-entry__point {
+  position: relative;
+  padding-left: 18px;
+  font-size: var(--text-sm);
   line-height: 1.7;
   color: var(--color-text-secondary);
-  position: relative;
-  padding-left: var(--space-5);
+  max-width: 68ch;
 }
 
-.experience__list-item::before {
-  content: "»";
+.exp-entry__point::before {
+  content: '';
   position: absolute;
   left: 0;
-  color: var(--color-accent-blue);
+  top: 10px;
+  width: 6px;
+  height: 1.5px;
+  background-color: var(--color-accent-blue);
 }
 
-.experience__tags {
+.exp-entry__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.experience__tag {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: var(--space-1) var(--space-2);
-  transition: var(--transition-fast);
-  letter-spacing: 0.05em;
-}
-
-.experience__item:hover .experience__tag {
-  border-color: var(--color-accent-blue-20);
-  background-color: var(--color-accent-blue-05);
-  color: var(--color-text-primary);
-}
-
-/* Responsive */
-@media (max-width: 991px) {
-  .experience__item {
-    grid-template-columns: 180px 40px 1fr;
-  }
-  .experience__line {
-    left: 200px;
-  }
-}
-
-@media (max-width: 768px) {
-  .experience__timeline {
-    gap: var(--space-8);
-  }
-  .experience__item {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-  }
-  .experience__line,
-  .experience__node {
-    display: none;
-  }
-  .experience__meta {
-    align-items: flex-start;
-    text-align: left;
-    padding-right: 0;
-    padding-left: var(--space-4);
-    padding-top: 0;
-  }
-  .experience__content {
-    margin-left: 0;
-    padding: var(--space-5);
-  }
+  gap: 6px;
 }
 </style>
